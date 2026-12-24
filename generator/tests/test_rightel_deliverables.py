@@ -41,7 +41,8 @@ class RightelDeliverables(unittest.TestCase):
         d = json.loads(DATA.read_text(encoding='utf-8'))
         self.assertGreaterEqual(len(d['section1']['axes']), 4)
         self.assertGreaterEqual(len(d['section2']['layers']), 4)
-        self.assertEqual(len(d['section2']['models']), 4)
+        self.assertEqual(len(d['section2']['models']), 5)
+        self.assertTrue(any('Huawei' in m['body'] for m in d['section2']['models']))
         for m in d['section2']['models']:
             self.assertIn('(', m['body'])
             self.assertTrue(m['lesson'])
