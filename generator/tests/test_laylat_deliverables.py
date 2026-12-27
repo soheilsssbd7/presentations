@@ -32,6 +32,11 @@ class LaylatDeliverables(unittest.TestCase):
         self.assertNotIn('research/', text)
         self.assertNotIn('گزارش تحقیق', text)
         self.assertIsNone(re.search(r'\[[A-Z]\d{3}', text))
+        for unverified in ['هری پاتر', 'تازه‌یاب', 'خیمه', '۱۳۷۸', '۶۵۰۰', '۹ زیرمجموعه',
+                           'گزارش هوشمندی', 'مهر، ۱۴۰۴', 'Harry Potter']:
+            self.assertNotIn(unverified, text)
+        self.assertIn('۳ آذر ۱۴۰۵', text)
+        self.assertIn('۱۴۰ هزار نسخه', text)
         self.assertLessEqual(len(re.findall(r'(?<![\u0600-\u06FF])ما(?![\u0600-\u06FF])', text)), 4)
 
     def test_data_shape_matches_playbook(self):
